@@ -47,8 +47,7 @@ public class SecurityConfig {
 
             // 🔥 URL별 접근 권한 설정
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/calendar-events/**", "/users/**", "/dashboard/**",
-                    "/admin/users/**").authenticated()
+                .requestMatchers("/calendar-events/**", "/users/**", "/dashboard/**").authenticated()
                     .anyRequest().permitAll()
             )
 
