@@ -7,6 +7,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
+    properties:
+      # Hibernate가 스키마(create-drop)를 만든 직후 holiday-seed.sql을 실행합니다.
+      # (HolidayCalendarCache가 기동 시 공휴일 0건이면 fail-fast 하므로 테스트 컨텍스트에도 공휴일 시드가 필요합니다)
+      hibernate.hbm2ddl.import_files: holiday-seed.sql
   security:
     oauth2:
       client:

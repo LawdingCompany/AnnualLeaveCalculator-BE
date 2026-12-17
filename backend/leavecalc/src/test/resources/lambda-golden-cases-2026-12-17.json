@@ -1,0 +1,1083 @@
+{
+  "H1 6개월 개근 → 6 (월차)": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01",
+    "leaveType": "MONTHLY",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-07-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-06-30"
+      },
+      "serviceYears": 0,
+      "totalLeaveDays": 6.0,
+      "records": [
+        {
+          "period": {
+            "startDate": "2024-07-01",
+            "endDate": "2024-07-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-08-01",
+            "endDate": "2024-08-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-09-01",
+            "endDate": "2024-09-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-10-01",
+            "endDate": "2024-10-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-11-01",
+            "endDate": "2024-11-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-12-01",
+            "endDate": "2024-12-31"
+          },
+          "monthlyLeave": 1.0
+        }
+      ]
+    },
+    "explanations": [
+      "입사 1년이 될 때까지, 개근 1개월당 1일의 연차가 발생해요 (최대 11일)"
+    ]
+  },
+  "H2 1년차 개근 → 15 (연차)": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "leaveType": "ANNUAL",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 246,
+        "denominator": 246,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 246,
+        "denominator": 246,
+        "rate": 1.0
+      },
+      "serviceYears": 1,
+      "totalLeaveDays": 15.0,
+      "baseAnnualLeave": 15,
+      "additionalLeave": 0
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 1년간 출근율이 80%이상이라면, 1년 1일차 되는 날 15일의 연차가 발생해요."
+    ]
+  },
+  "H3 3년차 가산 → 16": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-01-01",
+    "referenceDate": "2027-01-01",
+    "leaveType": "ANNUAL",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2026-01-01",
+        "endDate": "2026-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2027-01-01",
+        "endDate": "2027-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 261,
+        "denominator": 261,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 261,
+        "denominator": 261,
+        "rate": 1.0
+      },
+      "serviceYears": 3,
+      "totalLeaveDays": 16.0,
+      "baseAnnualLeave": 15,
+      "additionalLeave": 1
+    },
+    "explanations": [
+      "3년 이상 계속해서 근로하였다면 매 2년에 대해서 1일을 가산한 연차유급휴가를 지급하여야만 합니다.즉, 3년차면 15+1일=16일, 5년차 : 15+2일 = 17일… 로 지급합니다.단, 연차휴가는 최대 25일을 넘을 수 없습니다(근로기준법 제60조 제4항)",
+      "근무기간이 1년 이상인 경우, 1년간 출근율이 80%이상이라면, 1년 1일차 되는 날 15일의 연차가 발생해요."
+    ]
+  },
+  "H4 출근율 79.67% → 월차 9": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriod": [
+      {
+        "type": 2,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ],
+    "leaveType": "MONTHLY",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 196,
+        "denominator": 246,
+        "rate": 0.79
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 246,
+        "denominator": 246,
+        "rate": 1.0
+      },
+      "serviceYears": 2,
+      "totalLeaveDays": 9.0,
+      "records": [
+        {
+          "period": {
+            "startDate": "2024-01-01",
+            "endDate": "2024-01-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-02-01",
+            "endDate": "2024-02-29"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-03-01",
+            "endDate": "2024-03-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-04-01",
+            "endDate": "2024-04-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-05-01",
+            "endDate": "2024-05-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-06-01",
+            "endDate": "2024-06-30"
+          },
+          "monthlyLeave": 0.0
+        },
+        {
+          "period": {
+            "startDate": "2024-07-01",
+            "endDate": "2024-07-31"
+          },
+          "monthlyLeave": 0.0
+        },
+        {
+          "period": {
+            "startDate": "2024-08-01",
+            "endDate": "2024-08-31"
+          },
+          "monthlyLeave": 0.0
+        },
+        {
+          "period": {
+            "startDate": "2024-09-01",
+            "endDate": "2024-09-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-10-01",
+            "endDate": "2024-10-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-11-01",
+            "endDate": "2024-11-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-12-01",
+            "endDate": "2024-12-31"
+          },
+          "monthlyLeave": 1.0
+        }
+      ]
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 1년간 출근율이 80%이상이라면, 1년 1일차 되는 날 15일의 연차가 발생해요.",
+      "무단 결근 등으로 인하여 출근율이 80% 미만이므로 1달 개근시 1일의 월차가 발생해요."
+    ],
+    "nonWorkingExplanations": [
+      "결근일이 있으나, 연차산정기간(1년)간 출근율이 80%이상이라면 다음년도 연차유급휴가 발생에 영향을 주지 않습니다.\n"
+    ]
+  },
+  "H5 소정근로비율 79.67% → 11.96": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriod": [
+      {
+        "type": 3,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ],
+    "leaveType": "ANNUAL",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 196,
+        "denominator": 196,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 196,
+        "denominator": 246,
+        "rate": 0.79
+      },
+      "serviceYears": 1,
+      "totalLeaveDays": 11.96,
+      "baseAnnualLeave": 15,
+      "additionalLeave": 0
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 1년간 출근율이 80%이상이라면, 1년 1일차 되는 날 15일의 연차가 발생해요."
+    ],
+    "nonWorkingExplanations": [
+      "개인사유로 인한 휴직, 질병(산재X)휴직, 병역휴직 등의 경우 해당 기간을 “소정근로기간”에서 제외합니다(고용노동부유권해석_임금근로시간과-1818, 2021.8.12)\n다만, 연차산정 단위기간에서 소정근로제외기간을 제외하였을 때 기간이 80% 미만이 된다면,\n평상적인 근로관계에서 출근율이 80%이상일 때 산출되었을 연차휴가일수 * (실질 소정근로일/연간 소정근로일)로 비례하여 지급할 연차휴가를 산정하게 됩니다.\n"
+    ]
+  },
+  "H6 특이기간 1/3유형 + 회사휴일 에코": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriod": [
+      {
+        "type": 1,
+        "startDate": "2024-03-04",
+        "endDate": "2024-03-29"
+      },
+      {
+        "type": 3,
+        "startDate": "2024-08-01",
+        "endDate": "2024-08-13"
+      }
+    ],
+    "companyHolidays": [
+      "2024-08-14",
+      "2024-08-17"
+    ],
+    "leaveType": "ANNUAL",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 236,
+        "denominator": 236,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 236,
+        "denominator": 246,
+        "rate": 0.95
+      },
+      "serviceYears": 1,
+      "totalLeaveDays": 15.0,
+      "baseAnnualLeave": 15,
+      "additionalLeave": 0
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 1년간 출근율이 80%이상이라면, 1년 1일차 되는 날 15일의 연차가 발생해요."
+    ],
+    "nonWorkingExplanations": [
+      "육아휴직, 출산전후휴가, 예비군훈련, 배우자출산휴가 등의 기간은 출근간주일로 처리되어 연차유급휴가 산정시 “출근”한 것으로 처리합니다.\n",
+      "개인사유로 인한 휴직, 질병(산재X)휴직, 병역휴직 등의 경우 해당 기간을 “소정근로기간”에서 제외합니다(고용노동부유권해석_임금근로시간과-1818, 2021.8.12)\n다만, 연차산정 단위기간에서 소정근로제외기간을 제외한다 하더라도 80%이상 출근하였다면, 정상적으로 연차유급휴가를 부여합니다.\n"
+    ]
+  },
+  "H7 1주년 전날(ANNIVERSARY_EVE)": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-06-30",
+    "leaveType": "MONTHLY",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-07-01",
+        "endDate": "2025-06-29"
+      },
+      "availablePeriod": {
+        "startDate": "2025-06-30",
+        "endDate": "2025-06-30"
+      },
+      "serviceYears": 0,
+      "totalLeaveDays": 11.0,
+      "records": [
+        {
+          "period": {
+            "startDate": "2024-07-01",
+            "endDate": "2024-07-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-08-01",
+            "endDate": "2024-08-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-09-01",
+            "endDate": "2024-09-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-10-01",
+            "endDate": "2024-10-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-11-01",
+            "endDate": "2024-11-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-12-01",
+            "endDate": "2024-12-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2025-01-01",
+            "endDate": "2025-01-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2025-02-01",
+            "endDate": "2025-02-28"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2025-03-01",
+            "endDate": "2025-03-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2025-04-01",
+            "endDate": "2025-04-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2025-05-01",
+            "endDate": "2025-05-31"
+          },
+          "monthlyLeave": 1.0
+        }
+      ]
+    },
+    "explanations": [
+      "입사일로부터 1년이 지났습니다! 오늘까지 개근하였다면 11일의 월차를 사용할 수 있습니다. 1년 초과로 근무가 예정되어있다면 다음 출근일에 15일의 연차가 발생합니다."
+    ]
+  },
+  "H8 기준일=입사일 (0일)": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "HIRE_DATE",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2024-07-01",
+    "leaveType": "MONTHLY",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-07-01",
+        "endDate": "2024-06-30"
+      },
+      "availablePeriod": {
+        "startDate": "2024-07-01",
+        "endDate": "2025-06-30"
+      },
+      "serviceYears": 0,
+      "totalLeaveDays": 0.0,
+      "records": []
+    },
+    "explanations": [
+      "입사 1년이 될 때까지, 개근 1개월당 1일의 연차가 발생해요 (최대 11일)"
+    ]
+  },
+  "F1 회계연도 경계 → 월차6+비례 13.57": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "01-01",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01",
+    "leaveType": "MONTHLY_AND_PRORATED",
+    "calculationDetail": {
+      "serviceYears": 0,
+      "totalLeaveDays": 13.57,
+      "monthlyDetail": {
+        "accrualPeriod": {
+          "startDate": "2024-07-01",
+          "endDate": "2024-12-31"
+        },
+        "availablePeriod": {
+          "startDate": "2025-01-01",
+          "endDate": "2025-06-30"
+        },
+        "serviceYears": 0,
+        "totalLeaveDays": 6.0,
+        "records": [
+          {
+            "period": {
+              "startDate": "2024-07-01",
+              "endDate": "2024-07-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-08-01",
+              "endDate": "2024-08-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-09-01",
+              "endDate": "2024-09-30"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-10-01",
+              "endDate": "2024-10-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-11-01",
+              "endDate": "2024-11-30"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-12-01",
+              "endDate": "2024-12-31"
+            },
+            "monthlyLeave": 1.0
+          }
+        ]
+      },
+      "proratedDetail": {
+        "accrualPeriod": {
+          "startDate": "2024-07-01",
+          "endDate": "2024-12-31"
+        },
+        "availablePeriod": {
+          "startDate": "2025-01-01",
+          "endDate": "2025-12-31"
+        },
+        "attendanceRate": {
+          "numerator": 124,
+          "denominator": 124,
+          "rate": 1.0
+        },
+        "prescribedWorkingRatio": {
+          "numerator": 124,
+          "denominator": 124,
+          "rate": 1.0
+        },
+        "serviceYears": 0,
+        "totalLeaveDays": 7.57,
+        "prescribedWorkingRatioForProrated": 0.5
+      }
+    },
+    "explanations": [
+      "입사 1년이 될 때까지, 개근 1개월당 1일의 연차가 발생해요 (최대 11일), 이와 별개로 입사 후 다음연도 회계연도 시작일에 비례연차가 발생해요"
+    ]
+  },
+  "F2 만1년 이전 → 18.57": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "01-01",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-06-30",
+    "leaveType": "MONTHLY_AND_PRORATED",
+    "calculationDetail": {
+      "serviceYears": 0,
+      "totalLeaveDays": 18.57,
+      "monthlyDetail": {
+        "accrualPeriod": {
+          "startDate": "2024-07-01",
+          "endDate": "2025-06-29"
+        },
+        "availablePeriod": {
+          "startDate": "2025-06-30",
+          "endDate": "2025-06-30"
+        },
+        "serviceYears": 0,
+        "totalLeaveDays": 11.0,
+        "records": [
+          {
+            "period": {
+              "startDate": "2024-07-01",
+              "endDate": "2024-07-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-08-01",
+              "endDate": "2024-08-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-09-01",
+              "endDate": "2024-09-30"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-10-01",
+              "endDate": "2024-10-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-11-01",
+              "endDate": "2024-11-30"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-12-01",
+              "endDate": "2024-12-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2025-01-01",
+              "endDate": "2025-01-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2025-02-01",
+              "endDate": "2025-02-28"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2025-03-01",
+              "endDate": "2025-03-31"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2025-04-01",
+              "endDate": "2025-04-30"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2025-05-01",
+              "endDate": "2025-05-31"
+            },
+            "monthlyLeave": 1.0
+          }
+        ]
+      },
+      "proratedDetail": {
+        "accrualPeriod": {
+          "startDate": "2024-07-01",
+          "endDate": "2024-12-31"
+        },
+        "availablePeriod": {
+          "startDate": "2025-06-30",
+          "endDate": "2025-12-31"
+        },
+        "attendanceRate": {
+          "numerator": 124,
+          "denominator": 124,
+          "rate": 1.0
+        },
+        "prescribedWorkingRatio": {
+          "numerator": 124,
+          "denominator": 124,
+          "rate": 1.0
+        },
+        "serviceYears": 0,
+        "totalLeaveDays": 7.57,
+        "prescribedWorkingRatioForProrated": 0.5
+      }
+    },
+    "explanations": [
+      "입사일로부터 1년이 지났습니다! 오늘까지 개근하였다면 11일의 월차를 사용할 수 있습니다. 1년 초과로 근무가 예정되어있다면 다음 출근일에 15일의 연차가 발생합니다."
+    ]
+  },
+  "F3 첫 정규 회계연도 이후 3년차 → 16": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "01-01",
+    "hireDate": "2024-02-01",
+    "referenceDate": "2028-01-01",
+    "leaveType": "ANNUAL",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2027-01-01",
+        "endDate": "2027-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2028-01-01",
+        "endDate": "2028-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 261,
+        "denominator": 261,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 261,
+        "denominator": 261,
+        "rate": 1.0
+      },
+      "serviceYears": 3,
+      "totalLeaveDays": 16.0,
+      "baseAnnualLeave": 15,
+      "additionalLeave": 1
+    },
+    "explanations": [
+      "3년 이상 계속해서 근로하였다면 매 2년에 대해서 1일을 가산한 연차유급휴가를 지급하여야만 합니다. 회계연도로 연차를 산정하는 회사는 FULL-TIME근무횟수로 가산연차를 산정합니다.\n\n따라서, 회계연도 시작일부터 종료일까지 한해를 풀타임으로 2년 근무하고 출근율이 80%를 넘었을 때, 3년차에 비로소 가산연차를 받게 됩니다(15+1일 = 16일)\n\n가산연차를 포함한 연차유급휴가는 최대 25일을 넘을 수 없습니다(근로기준법 제60조 제4항)",
+      "근무기간이 1년 이상인 경우, 월차(1년 최대 11개) 사용기간이 종료하여 비례연차만 사용할 수 있어요"
+    ]
+  },
+  "F4 AR 79.67% → 월차 9": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "01-01",
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-07-01",
+    "nonWorkingPeriod": [
+      {
+        "type": 2,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ],
+    "leaveType": "MONTHLY",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-07-01",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 196,
+        "denominator": 246,
+        "rate": 0.79
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 246,
+        "denominator": 246,
+        "rate": 1.0
+      },
+      "serviceYears": 2,
+      "totalLeaveDays": 9.0,
+      "records": [
+        {
+          "period": {
+            "startDate": "2024-01-01",
+            "endDate": "2024-01-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-02-01",
+            "endDate": "2024-02-29"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-03-01",
+            "endDate": "2024-03-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-04-01",
+            "endDate": "2024-04-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-05-01",
+            "endDate": "2024-05-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-06-01",
+            "endDate": "2024-06-30"
+          },
+          "monthlyLeave": 0.0
+        },
+        {
+          "period": {
+            "startDate": "2024-07-01",
+            "endDate": "2024-07-31"
+          },
+          "monthlyLeave": 0.0
+        },
+        {
+          "period": {
+            "startDate": "2024-08-01",
+            "endDate": "2024-08-31"
+          },
+          "monthlyLeave": 0.0
+        },
+        {
+          "period": {
+            "startDate": "2024-09-01",
+            "endDate": "2024-09-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-10-01",
+            "endDate": "2024-10-31"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-11-01",
+            "endDate": "2024-11-30"
+          },
+          "monthlyLeave": 1.0
+        },
+        {
+          "period": {
+            "startDate": "2024-12-01",
+            "endDate": "2024-12-31"
+          },
+          "monthlyLeave": 1.0
+        }
+      ]
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 월차(1년 최대 11개) 사용기간이 종료하여 비례연차만 사용할 수 있어요",
+      "무단 결근 등으로 인하여 출근율이 80% 미만이므로 1달 개근시 1일의 월차가 발생해요."
+    ],
+    "nonWorkingExplanations": [
+      "결근일이 있으나, 연차산정기간(1년)간 출근율이 80%이상이라면 다음년도 연차유급휴가 발생에 영향을 주지 않습니다.\n"
+    ]
+  },
+  "F5 PWR 79.67% → 11.96": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "01-01",
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-07-01",
+    "nonWorkingPeriod": [
+      {
+        "type": 3,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ],
+    "leaveType": "ANNUAL",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-01-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-07-01",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 196,
+        "denominator": 196,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 196,
+        "denominator": 246,
+        "rate": 0.79
+      },
+      "serviceYears": 2,
+      "totalLeaveDays": 11.96,
+      "baseAnnualLeave": 15,
+      "additionalLeave": 0
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 월차(1년 최대 11개) 사용기간이 종료하여 비례연차만 사용할 수 있어요"
+    ],
+    "nonWorkingExplanations": [
+      "개인사유로 인한 휴직, 질병(산재X)휴직, 병역휴직 등의 경우 해당 기간을 “소정근로기간”에서 제외합니다(고용노동부유권해석_임금근로시간과-1818, 2021.8.12)\n다만, 연차산정 단위기간에서 소정근로제외기간을 제외하였을 때 기간이 80% 미만이 된다면,\n평상적인 근로관계에서 출근율이 80%이상일 때 산출되었을 연차휴가일수 * (실질 소정근로일/연간 소정근로일)로 비례하여 지급할 연차휴가를 산정하게 됩니다.\n"
+    ]
+  },
+  "F6 비례만 7.57": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "01-01",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-10-30",
+    "leaveType": "PRORATED",
+    "calculationDetail": {
+      "accrualPeriod": {
+        "startDate": "2024-07-01",
+        "endDate": "2024-12-31"
+      },
+      "availablePeriod": {
+        "startDate": "2025-10-30",
+        "endDate": "2025-12-31"
+      },
+      "attendanceRate": {
+        "numerator": 124,
+        "denominator": 124,
+        "rate": 1.0
+      },
+      "prescribedWorkingRatio": {
+        "numerator": 124,
+        "denominator": 124,
+        "rate": 1.0
+      },
+      "serviceYears": 0,
+      "totalLeaveDays": 7.57,
+      "prescribedWorkingRatioForProrated": 0.5
+    },
+    "explanations": [
+      "근무기간이 1년 이상인 경우, 월차(1년 최대 11개) 사용기간이 종료하여 비례연차만 사용할 수 있어요"
+    ]
+  },
+  "F7 회계연도 03-01": {
+    "calculationId": "11111111-2222-3333-4444-555555555555",
+    "calculationType": "FISCAL_YEAR",
+    "fiscalYear": "03-01",
+    "hireDate": "2024-05-20",
+    "referenceDate": "2025-03-01",
+    "leaveType": "MONTHLY_AND_PRORATED",
+    "calculationDetail": {
+      "serviceYears": 0,
+      "totalLeaveDays": 20.86,
+      "monthlyDetail": {
+        "accrualPeriod": {
+          "startDate": "2024-05-20",
+          "endDate": "2025-02-28"
+        },
+        "availablePeriod": {
+          "startDate": "2025-03-01",
+          "endDate": "2025-05-19"
+        },
+        "serviceYears": 0,
+        "totalLeaveDays": 9.0,
+        "records": [
+          {
+            "period": {
+              "startDate": "2024-05-20",
+              "endDate": "2024-06-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-06-20",
+              "endDate": "2024-07-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-07-20",
+              "endDate": "2024-08-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-08-20",
+              "endDate": "2024-09-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-09-20",
+              "endDate": "2024-10-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-10-20",
+              "endDate": "2024-11-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-11-20",
+              "endDate": "2024-12-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2024-12-20",
+              "endDate": "2025-01-19"
+            },
+            "monthlyLeave": 1.0
+          },
+          {
+            "period": {
+              "startDate": "2025-01-20",
+              "endDate": "2025-02-19"
+            },
+            "monthlyLeave": 1.0
+          }
+        ]
+      },
+      "proratedDetail": {
+        "accrualPeriod": {
+          "startDate": "2024-05-20",
+          "endDate": "2025-02-28"
+        },
+        "availablePeriod": {
+          "startDate": "2025-03-01",
+          "endDate": "2026-02-28"
+        },
+        "attendanceRate": {
+          "numerator": 196,
+          "denominator": 196,
+          "rate": 1.0
+        },
+        "prescribedWorkingRatio": {
+          "numerator": 196,
+          "denominator": 196,
+          "rate": 1.0
+        },
+        "serviceYears": 0,
+        "totalLeaveDays": 11.86,
+        "prescribedWorkingRatioForProrated": 0.79
+      }
+    },
+    "explanations": [
+      "입사 1년이 될 때까지, 개근 1개월당 1일의 연차가 발생해요 (최대 11일), 이와 별개로 입사 후 다음연도 회계연도 시작일에 비례연차가 발생해요"
+    ]
+  },
+  "E1 계산방식 3 (비허용)": {
+    "error": "com.lawding.leavecalc.exception.AnnualLeaveException",
+    "message": "올바르지 않은 연차 산정 방식입니다."
+  },
+  "E2 입사일 누락(null)": {
+    "error": "java.lang.NullPointerException",
+    "message": "text"
+  },
+  "E3 날짜 형식 오류": {
+    "error": "java.time.format.DateTimeParseException",
+    "message": "Text '2024/07/01' could not be parsed at index 4"
+  }
+}

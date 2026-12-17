@@ -1,0 +1,58 @@
+{
+  "X1 특이기간 1·2·3 혼합 (에코 순서)": {
+    "calculationType": 1,
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 3,
+        "startDate": "2024-03-01",
+        "endDate": "2024-03-15"
+      },
+      {
+        "type": 1,
+        "startDate": "2024-05-01",
+        "endDate": "2024-05-10"
+      },
+      {
+        "type": 2,
+        "startDate": "2024-09-01",
+        "endDate": "2024-09-05"
+      }
+    ]
+  },
+  "X2 회사휴일 중복 + 주말 포함": {
+    "calculationType": 1,
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "companyHolidays": [
+      "2024-08-14",
+      "2024-08-14",
+      "2024-08-17",
+      "2024-08-17"
+    ]
+  },
+  "X3 특이기간이 산정기간 밖": {
+    "calculationType": 1,
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 2,
+        "startDate": "2020-01-01",
+        "endDate": "2020-01-31"
+      }
+    ]
+  },
+  "X4 알 수 없는 필드 포함": {
+    "calculationType": 1,
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01",
+    "unknownField": "x"
+  },
+  "X5 회계연도 fiscalYear 누락": {
+    "calculationType": 2,
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01"
+  }
+}

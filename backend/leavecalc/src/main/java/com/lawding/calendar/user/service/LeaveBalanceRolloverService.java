@@ -1,6 +1,6 @@
 package com.lawding.calendar.user.service;
 
-import com.lawding.calendar.user.client.AnnualLeaveCalculationClient;
+import com.lawding.calendar.user.client.AnnualLeaveCalculator;
 import com.lawding.calendar.user.client.dto.AnnualLeaveCalculationDetail;
 import com.lawding.calendar.user.client.dto.AnnualLeaveCalculationResponse;
 import com.lawding.calendar.user.client.dto.LambdaDatePeriod;
@@ -29,7 +29,7 @@ public class LeaveBalanceRolloverService {
     private final LeaveYearlyBalanceRepository leaveYearlyBalanceRepository;
     private final UserLeavePolicyRepository userLeavePolicyRepository;
     private final LeavePolicyCalculator leavePolicyCalculator;
-    private final AnnualLeaveCalculationClient annualLeaveCalculationClient;
+    private final AnnualLeaveCalculator annualLeaveCalculator;
     private final LeaveGrantRepository leaveGrantRepository;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -48,7 +48,7 @@ public class LeaveBalanceRolloverService {
             .orElseThrow(() -> new IllegalStateException("User leave policy not found. userId=" + userId));
 
         LocalDate nextStartDate = previousBalance.getEndDate().plusDays(1);
-        AnnualLeaveCalculationResponse calculation = annualLeaveCalculationClient.calculate(
+        AnnualLeaveCalculationResponse calculation = annualLeaveCalculator.calculate(
             policy.getLeaveAccrualBasis(),
             policy.getHireDate(),
             policy.getFiscalYearBaseMonth(),

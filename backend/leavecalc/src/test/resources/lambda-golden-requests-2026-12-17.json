@@ -1,0 +1,142 @@
+{
+  "H1 6개월 개근 → 6 (월차)": {
+    "calculationType": 1,
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01"
+  },
+  "H2 1년차 개근 → 15 (연차)": {
+    "calculationType": 1,
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01"
+  },
+  "H3 3년차 가산 → 16": {
+    "calculationType": 1,
+    "hireDate": "2024-01-01",
+    "referenceDate": "2027-01-01"
+  },
+  "H4 출근율 79.67% → 월차 9": {
+    "calculationType": 1,
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 2,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ]
+  },
+  "H5 소정근로비율 79.67% → 11.96": {
+    "calculationType": 1,
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 3,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ]
+  },
+  "H6 특이기간 1/3유형 + 회사휴일 에코": {
+    "calculationType": 1,
+    "hireDate": "2024-01-01",
+    "referenceDate": "2025-01-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 1,
+        "startDate": "2024-03-04",
+        "endDate": "2024-03-29"
+      },
+      {
+        "type": 3,
+        "startDate": "2024-08-01",
+        "endDate": "2024-08-13"
+      }
+    ],
+    "companyHolidays": [
+      "2024-08-14",
+      "2024-08-17"
+    ]
+  },
+  "H7 1주년 전날(ANNIVERSARY_EVE)": {
+    "calculationType": 1,
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-06-30"
+  },
+  "H8 기준일=입사일 (0일)": {
+    "calculationType": 1,
+    "hireDate": "2024-07-01",
+    "referenceDate": "2024-07-01"
+  },
+  "F1 회계연도 경계 → 월차6+비례 13.57": {
+    "calculationType": 2,
+    "fiscalYear": "01-01",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01"
+  },
+  "F2 만1년 이전 → 18.57": {
+    "calculationType": 2,
+    "fiscalYear": "01-01",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-06-30"
+  },
+  "F3 첫 정규 회계연도 이후 3년차 → 16": {
+    "calculationType": 2,
+    "fiscalYear": "01-01",
+    "hireDate": "2024-02-01",
+    "referenceDate": "2028-01-01"
+  },
+  "F4 AR 79.67% → 월차 9": {
+    "calculationType": 2,
+    "fiscalYear": "01-01",
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-07-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 2,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ]
+  },
+  "F5 PWR 79.67% → 11.96": {
+    "calculationType": 2,
+    "fiscalYear": "01-01",
+    "hireDate": "2023-01-01",
+    "referenceDate": "2025-07-01",
+    "nonWorkingPeriods": [
+      {
+        "type": 3,
+        "startDate": "2024-06-01",
+        "endDate": "2024-08-12"
+      }
+    ]
+  },
+  "F6 비례만 7.57": {
+    "calculationType": 2,
+    "fiscalYear": "01-01",
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-10-30"
+  },
+  "F7 회계연도 03-01": {
+    "calculationType": 2,
+    "fiscalYear": "03-01",
+    "hireDate": "2024-05-20",
+    "referenceDate": "2025-03-01"
+  },
+  "E1 계산방식 3 (비허용)": {
+    "calculationType": 3,
+    "hireDate": "2024-07-01",
+    "referenceDate": "2025-01-01"
+  },
+  "E2 입사일 누락(null)": {
+    "calculationType": 1,
+    "referenceDate": "2025-01-01"
+  },
+  "E3 날짜 형식 오류": {
+    "calculationType": 1,
+    "hireDate": "2024/07/01",
+    "referenceDate": "2025-01-01"
+  }
+}
