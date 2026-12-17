@@ -153,7 +153,8 @@ jobs:
 
           ok=0
           for i in $(seq 1 40); do
-            if curl -fsS -m 3 http://127.0.0.1:8080/health >/dev/null 2>&1; then ok=1; break; fi
+            # 앱은 oauth2 경로를 뺀 모든 요청에 X-Platform 헤더를요구합니다
+            if curl -fsS -m 3 -H 'X-Platform: web' http://127.0.0.1:8080/health >/dev/null 2>&1; then ok=1; break; fi
             sleep 3
           done
           if [ "$ok" != "1" ]; then
@@ -161,7 +162,7 @@ jobs:
             docker logs --tail 200 lawdingbe || true
             exit 1
           fi
-          echo "BE 헬스체크 OK: $(curl -fsS -m 3 http://127.0.0.1:8080/health)"
+          echo "BE 헬스체크 OK: $(curl -fsS -m 3 -H 'X-Platform: web' http://127.0.0.1:8080/health)"
 
           # 이전 배포 이미지 정리 (현재 태그와 latest 는 유지)
           current_tag="${IMAGE##*:}"
