@@ -2,25 +2,14 @@ package com.lawding.stats.repository;
 
 import com.lawding.stats.model.DailyUser;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
-import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
-import software.amazon.awssdk.enhanced.dynamodb.DynamoDbTable;
-import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-@Repository
-public class DailyUserRepository {
+/**
+ * 일별 방문자 집계 저장소 (DynamoDB scan → JPA)
+ */
+public interface DailyUserRepository extends JpaRepository<DailyUser, String> {
 
-    private final DynamoDbTable<DailyUser> table;
-
-    private static final String TABLE_NAME = "daily_user";
-
-    @Autowired
-    public DailyUserRepository(DynamoDbEnhancedClient enhancedClient) {
-        this.table = enhancedClient.table(TABLE_NAME, TableSchema.fromBean(DailyUser.class));
-    }
-
-    public List<DailyUser> scanAll() {
-        return table.scan().items().stream().toList();
+    default List<DailyUser> scanAll() {
+        return findAll();
     }
 }

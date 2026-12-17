@@ -1,6 +1,10 @@
 package com.lawding.appversion.model;
 
 import com.lawding.appversion.util.VersionComparator;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -9,27 +13,38 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
-import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
 
+/**
+ * 앱 버전 정책 (기존 DynamoDB `app_version_policy` 테이블 → PostgreSQL `app_version_policy`)
+ * PK: platform (VARCHAR(20), iOS / Android)
+ * updated_at 은 스키마와 동일하게 ISO_OFFSET_DATE_TIME 문자열(VARCHAR(40))로 유지한다.
+ */
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
-@DynamoDbBean
+@Entity
+@Table(name = "app_version_policy")
 public class AppVersion {
 
+    @Id
+    @Column(name = "platform", length = 20, nullable = false)
     private String platform; // iOS, Android
-    private String currentVersion;
-    private String minimumVersion;
-    private String updateMessage;
-    private String downloadUrl;
-    private String updatedAt;
 
-    @DynamoDbPartitionKey
-    public String getPlatform() {
-        return platform;
-    }
+    @Column(name = "current_version", length = 30)
+    private String currentVersion;
+
+    @Column(name = "minimum_version", length = 30)
+    private String minimumVersion;
+
+    @Column(name = "update_message", length = 1000)
+    private String updateMessage;
+
+    @Column(name = "download_url", length = 500)
+    private String downloadUrl;
+
+    @Column(name = "updated_at", length = 40)
+    private String updatedAt;
 
     private String nowKst() {
         return ZonedDateTime.now(ZoneId.of("Asia/Seoul"))
