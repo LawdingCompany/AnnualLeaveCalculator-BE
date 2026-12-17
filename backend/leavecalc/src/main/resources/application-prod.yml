@@ -80,9 +80,6 @@ logging:
     com.lawding: INFO
 
 app:
-  internal:
-    secret: ${INTERNAL_AUTH_SECRET}
-
   aws:
     host: ${DB_HOST:${RDS_HOST:localhost}}
     port: ${DB_PORT:${RDS_PORT:5432}}

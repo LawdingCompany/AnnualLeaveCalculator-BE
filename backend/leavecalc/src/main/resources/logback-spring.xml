@@ -1,7 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  운영 로그 설정 (2026-12 정리)
+  · 컨테이너 표준출력으로 JSON 1줄씩 내보내고, Grafana Cloud(Alloy)가 docker json-file 로그를 수집합니다.
+    → Alloy 연동을 위해 ConsoleAppender + JSON 포맷은 그대로 유지합니다.
+  · 사용하지 않는 설정(파일 경로 프로퍼티, Spring 기본 콘솔 패턴 include)을 제거했습니다.
+    (AWS 시절 CloudWatch appender·파일 appender 잔재는 없습니다)
+  · 로그 레벨은 application-prod.yml 의 logging.level 에서 조정합니다.
+-->
 <configuration>
-  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
-  <property name="LOG_PATH" value="logs"/>
 
+  <!-- 애플리케이션 로그 (Alloy 수집용 JSON) -->
   <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
     <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
       <providers>
@@ -19,7 +27,7 @@
         <message/>
         <!-- 예외 스택 -->
         <stackTrace/>
-        <!-- MDC (추적 ID 등) -->
+        <!-- MDC (traceId 등) -->
         <mdc/>
       </providers>
     </encoder>
@@ -28,4 +36,5 @@
   <root level="INFO">
     <appender-ref ref="JSON"/>
   </root>
+
 </configuration>

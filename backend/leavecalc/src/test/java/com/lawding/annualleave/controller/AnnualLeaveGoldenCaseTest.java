@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lawding.annualleave.holiday.HolidayCalendarStub;
 import com.lawding.annualleave.service.AnnualLeaveCalculationService;
 import com.lawding.annualleave.strategy.factory.CalculationStrategyFactory;
+import com.lawding.calculationlog.service.CalculationLogService;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -39,7 +40,8 @@ class AnnualLeaveGoldenCaseTest {
 
     private final AnnualLeaveCalculationController controller = new AnnualLeaveCalculationController(
         new AnnualLeaveCalculationService(
-            new CalculationStrategyFactory(HolidayCalendarStub.of2024())));
+            new CalculationStrategyFactory(HolidayCalendarStub.of2024())),
+        org.mockito.Mockito.mock(CalculationLogService.class));
 
     @Test
     @DisplayName("Lambda 골든 18케이스와 100% 동일한 응답을 반환한다")

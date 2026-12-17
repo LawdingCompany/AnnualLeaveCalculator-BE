@@ -13,8 +13,7 @@ public class CorsConfig implements WebMvcConfigurer {
             .allowedOrigins("https://lawding.net", "https://www.lawding.net",
                 "http://localhost:3000")
             .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD")
-            .allowedHeaders("Content-Type", "Authorization", "x-platform", "x-test",
-                "x-internal-auth")
+            .allowedHeaders("Content-Type", "Authorization", "x-platform", "x-test")
             .allowCredentials(true)
             .maxAge(3600);
     }

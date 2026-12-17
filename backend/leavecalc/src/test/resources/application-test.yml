@@ -22,7 +22,6 @@ spring:
           apple: { authorization-uri: "https://example.com/auth", token-uri: "https://example.com/token" }
           kakao: { authorization-uri: "https://example.com/auth", token-uri: "https://example.com/token", user-info-uri: "https://example.com/user", user-name-attribute: id }
 app:
-  internal: { secret: test-internal-secret }
   apple: { team-id: test-team, key-id: test-key, private-key: test-private-key }
   jwt:
     secret: dGVzdC1qd3Qtc2VjcmV0LXRlc3Qtand0LXNlY3JldC0xMjM0NTY=

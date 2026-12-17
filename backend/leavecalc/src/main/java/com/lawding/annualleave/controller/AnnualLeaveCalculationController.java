@@ -7,7 +7,11 @@ import com.lawding.annualleave.dto.AnnualLeaveResult;
 import com.lawding.annualleave.dto.request.AnnualLeaveRequest;
 import com.lawding.annualleave.dto.response.AnnualLeaveResponse;
 import com.lawding.annualleave.service.AnnualLeaveCalculationService;
+import com.lawding.calculationlog.dto.CalculationLogRecord;
+import com.lawding.calculationlog.entity.CalculationLog;
+import com.lawding.calculationlog.service.CalculationLogService;
 import com.lawding.global.filter.ApiRequestLoggingFilter;
+import java.math.BigDecimal;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -36,6 +40,10 @@ import org.springframework.web.bind.annotation.RestController;
  * </ul>
  * 헤더 검증({@code X-Platform} 필수/값 검사)은 BE의 {@code PlatformHeaderFilter}가 이미 수행하므로 컨트롤러에서 중복 검사하지 않습니다.
  * 예외를 컨트롤러 안에서 모두 처리해 {@code @RestControllerAdvice}(JSON 에러 응답)를 타지 않게 합니다.
+ * <p>
+ * 2026-12 추가: 웹/앱이 호출한 요청 1건당 {@code calculation_logs} 1행을 남깁니다(성공/실패 모두).
+ * 저장 실패는 {@link CalculationLogService#record} 가 삼키므로 계산 응답에는 영향을 주지 않습니다.
+ * 새벽 이월 배치가 {@code AnnualLeaveCalculationService} 를 직접 호출하는 경로는 이 컨트롤러를 지나지 않아 기록되지 않습니다.
  */
 @Slf4j
 @RestController
@@ -52,6 +60,7 @@ public class AnnualLeaveCalculationController {
         DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
 
     private final AnnualLeaveCalculationService annualLeaveCalculationService;
+    private final CalculationLogService calculationLogService;
 
     @PostMapping(value = "/calculate", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> calculate(
@@ -61,31 +70,45 @@ public class AnnualLeaveCalculationController {
     ) {
         String calculationId = calculationId();
         long startTime = System.currentTimeMillis();
+        AnnualLeaveRequest request = null;
 
         try {
-            AnnualLeaveRequest request = MAPPER.readValue(body, AnnualLeaveRequest.class);
+            request = MAPPER.readValue(body, AnnualLeaveRequest.class);
             AnnualLeaveResult result = annualLeaveCalculationService.calculate(request);
             String responseBody = MAPPER.writeValueAsString(
                 AnnualLeaveResponse.of(result, calculationId));
+            long elapsedMs = System.currentTimeMillis() - startTime;
 
+            // 본문 전체는 계산 내역 테이블(calculation_logs)에 남기고, 애플리케이션 로그는 요약만 남깁니다.
             log.info(
-                "[summary] timestamp={}, executionTime={}ms, platform={}, testMode={}, requestId={} context={} result={}",
+                "[summary] timestamp={}, executionTime={}ms, platform={}, testMode={}, requestId={}, totalLeaveDays={}",
                 ZonedDateTime.now(ZoneId.of("Asia/Seoul")).format(SUMMARY_TIME_FORMAT),
-                System.currentTimeMillis() - startTime,
+                elapsedMs,
                 platform,
                 testMode,
                 calculationId,
-                body,
-                responseBody);
+                totalLeaveDays(result));
+            log.debug("[summary-detail] requestId={} request={} response={}",
+                calculationId, body, responseBody);
+
+            calculationLogService.record(CalculationLog.success(
+                toRecord(request, calculationId, platform, result, body, responseBody, elapsedMs)));
 
             return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(responseBody);
 
         } catch (Exception e) {
+            long elapsedMs = System.currentTimeMillis() - startTime;
+
             // Lambda와 동일: 모든 예외를 400 + 평문 메시지로 반환
             log.error("[annual-leave] 계산 실패: {}, requestId={}, 오류 발생 지점: {}",
                 e.getMessage(), calculationId, findErrorOrigin(e), e);
+
+            calculationLogService.record(CalculationLog.failure(
+                toRecord(request, calculationId, platform, null, body, null, elapsedMs),
+                e.getMessage()));
+
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
@@ -96,6 +119,36 @@ public class AnnualLeaveCalculationController {
     private String calculationId() {
         String traceId = MDC.get(ApiRequestLoggingFilter.TRACE_ID);
         return (traceId != null && !traceId.isBlank()) ? traceId : UUID.randomUUID().toString();
+    }
+
+    private CalculationLogRecord toRecord(
+        AnnualLeaveRequest request,
+        String calculationId,
+        String platform,
+        AnnualLeaveResult result,
+        String requestBody,
+        String responseBody,
+        long elapsedMs
+    ) {
+        return new CalculationLogRecord(
+            calculationId,
+            platform == null ? null : platform.trim().toLowerCase(),
+            request == null ? null : request.getCalculationType(),
+            request == null ? null : request.getHireDate(),
+            request == null ? null : request.getReferenceDate(),
+            request == null ? null : request.getFiscalYear(),
+            totalLeaveDays(result),
+            requestBody,
+            responseBody,
+            elapsedMs
+        );
+    }
+
+    private BigDecimal totalLeaveDays(AnnualLeaveResult result) {
+        if (result == null || result.calculationDetail() == null) {
+            return null;
+        }
+        return BigDecimal.valueOf(result.calculationDetail().getTotalLeaveDays());
     }
 
     private String findErrorOrigin(Exception e) {
