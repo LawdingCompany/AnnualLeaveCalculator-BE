@@ -52,6 +52,8 @@ jobs:
           OCI_HOST: ${{ secrets.OCI_HOST || '161.33.214.194' }}
           OCI_USER: ${{ secrets.OCI_USER || 'ubuntu' }}
           OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
           DB_HOST: ${{ secrets.DB_HOST || '10.0.0.186' }}
           DB_PORT: ${{ secrets.DB_PORT || '5432' }}
           DB_NAME: ${{ secrets.DB_NAME || 'lawding' }}
@@ -74,7 +76,7 @@ jobs:
 
           : "${OCI_SSH_KEY:?OCI_SSH_KEY secret이 필요합니다 (배포용 개인키 전문)}"
           : "${DB_PASSWORD:?DB_PASSWORD secret이 필요합니다 (2호기 /opt/lawding-db/.env 의 POSTGRES_PASSWORD)}"
-          for name in INTERNAL_AUTH_SECRET BASE_URL JWT_SECRET \
+          for name in DOCKER_USERNAME DOCKER_PASSWORD INTERNAL_AUTH_SECRET BASE_URL JWT_SECRET \
                       APPLE_CLIENT_ID APPLE_TEAM_ID APPLE_KEY_ID \
                       KAKAO_CLIENT_ID KAKAO_CLIENT_SECRET \
                       GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET APP_REDIRECT_URL; do
@@ -134,6 +136,9 @@ jobs:
               'umask 077; mkdir -p /opt/lawding-be; cat > /opt/lawding-be/.env.tmp && mv /opt/lawding-be/.env.tmp /opt/lawding-be/.env && chmod 600 /opt/lawding-be/.env'
 
           # 컨테이너 교체 + 헬스체크
+          # 이미지가 private 이므로 1호기에서도 DockerHub 로그인 (비밀번호는 stdin 으로만 전달)
+          printf '%s' "$DOCKER_PASSWORD" | ssh "${SSH[@]}" "$REMOTE" "docker login -u '$DOCKER_USERNAME' --password-stdin"
+
           ssh "${SSH[@]}" "$REMOTE" "IMAGE='$DEPLOY_IMAGE' bash -s" <<'REMOTE_SCRIPT'
           set -euo pipefail
           docker pull "$IMAGE"
