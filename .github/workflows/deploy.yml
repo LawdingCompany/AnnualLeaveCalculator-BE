@@ -1,27 +1,32 @@
-name: Deploy LawDingBE to EC2 (DockerHub + SSM)
+name: Deploy LawDingBE to OCI (DockerHub + SSH)
+
+# AWS(EC2 + SSM + OIDC + awslogs + Parameter Store) 제거 → OCI 1호기 SSH 배포
+#  · 빌드 러너: ubuntu-latest (x86_64) — OCI 1호기는 AMD(x86_64)
+#  · 비밀값은 서버의 /opt/lawding-be/.env (chmod 600) 로 내려 docker --env-file 로 주입
+#    (docker run -e 인자로 넘기면 서버의 ps 에 값이 보이므로 파일 주입을 사용)
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
+
+concurrency:
+  group: deploy-be-oci
+  cancel-in-progress: false
+
+env:
+  IMAGE_REPO: ${{ secrets.DOCKER_USERNAME }}/lawding
 
 jobs:
   deploy:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ap-northeast-2
 
       - name: Login to DockerHub
         uses: docker/login-action@v3
@@ -30,98 +35,137 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Set image tag
-        run: |
-          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
-          echo "DEPLOY_IMAGE=${{ secrets.DOCKER_USERNAME }}/lawding:${SHORT_SHA}" >> $GITHUB_ENV
+        run: echo "DEPLOY_IMAGE=${IMAGE_REPO}:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
-      - name: Build and Push Docker Image
+      - name: Build and Push Docker Image (linux/amd64)
         run: |
+          set -euo pipefail
           docker build --no-cache \
-            -t ${{ env.DEPLOY_IMAGE }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/lawding:latest \
+            -t "$DEPLOY_IMAGE" \
+            -t "${IMAGE_REPO}:latest" \
             ./backend/leavecalc
-          docker push ${{ env.DEPLOY_IMAGE }}
-          docker push ${{ secrets.DOCKER_USERNAME }}/lawding:latest
+          docker push "$DEPLOY_IMAGE"
+          docker push "${IMAGE_REPO}:latest"
 
-      - name: Deploy on EC2 via SSM
+      - name: Deploy on OCI 1호기 (SSH)
         env:
-          DOCKER_USER: ${{ secrets.DOCKER_USERNAME }}
-          DOCKER_PASS: ${{ secrets.DOCKER_PASSWORD }}
-          RDS_HOST: ${{ secrets.RDS_HOST }}
-          RDS_PORT: ${{ secrets.RDS_PORT }}
-          DB_NAME: ${{ secrets.DB_NAME }}
-          DB_USERNAME: ${{ secrets.DB_USERNAME }}
-          AWS_REGION_VAL: ${{ secrets.AWS_REGION }}
+          OCI_HOST: ${{ secrets.OCI_HOST || '161.33.214.194' }}
+          OCI_USER: ${{ secrets.OCI_USER || 'ubuntu' }}
+          OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+          DB_HOST: ${{ secrets.DB_HOST || '10.0.0.186' }}
+          DB_PORT: ${{ secrets.DB_PORT || '5432' }}
+          DB_NAME: ${{ secrets.DB_NAME || 'lawding' }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME || 'lawding' }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           INTERNAL_AUTH_SECRET: ${{ secrets.INTERNAL_AUTH_SECRET }}
           BASE_URL: ${{ secrets.BASE_URL }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           APPLE_CLIENT_ID: ${{ secrets.APPLE_CLIENT_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+          APPLE_PRIVATE_KEY: ${{ secrets.APPLE_PRIVATE_KEY }}
           KAKAO_CLIENT_ID: ${{ secrets.KAKAO_CLIENT_ID }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           APP_REDIRECT_URL: ${{ secrets.APP_REDIRECT_URL }}
         run: |
-          INSTANCE_ID=${{ secrets.EC2_INSTANCE_ID }}
-          IMAGE=${{ env.DEPLOY_IMAGE }}
+          set -euo pipefail
 
-          COMMANDS=$(jq -n \
-            --arg image "$IMAGE" \
-            --arg docker_user "$DOCKER_USER" \
-            --arg docker_pass "$DOCKER_PASS" \
-            --arg instance_id "$INSTANCE_ID" \
-            --arg rds_host "$RDS_HOST" \
-            --arg rds_port "$RDS_PORT" \
-            --arg db_name "$DB_NAME" \
-            --arg db_username "$DB_USERNAME" \
-            --arg aws_region "$AWS_REGION_VAL" \
-            --arg internal_auth_secret "$INTERNAL_AUTH_SECRET" \
-            --arg base_url "$BASE_URL" \
-            --arg jwt_secret "$JWT_SECRET" \
-            --arg apple_client_id "$APPLE_CLIENT_ID" \
-            --arg apple_team_id "$APPLE_TEAM_ID" \
-            --arg apple_key_id "$APPLE_KEY_ID" \
-            --arg kakao_client_id "$KAKAO_CLIENT_ID" \
-            --arg kakao_client_secret "$KAKAO_CLIENT_SECRET" \
-            --arg google_client_id "$GOOGLE_CLIENT_ID" \
-            --arg google_client_secret "$GOOGLE_CLIENT_SECRET" \
-            --arg app_redirect_url "$APP_REDIRECT_URL" \
-            '{
-              commands: [
-                "set -e",
-                ("echo " + $docker_pass + " | docker login -u " + $docker_user + " --password-stdin"),
-                ("docker pull " + $image),
-                "docker stop lawdingbe || true",
-                "docker rm lawdingbe || true",
-                "APPLE_PRIVATE_KEY=$(aws ssm get-parameter --name /lawding/apple-private-key --with-decryption --query Parameter.Value --output text --region ap-northeast-2)",
-                ("docker run -d --name lawdingbe -p 8080:8080 --restart=always --log-driver=awslogs --log-opt awslogs-region=ap-northeast-2 --log-opt awslogs-group=/ec2/lawdingbe --log-opt awslogs-create-group=true --log-opt awslogs-stream=" + $instance_id + "-lawdingbe -e TZ=Asia/Seoul -e JAVA_TOOL_OPTIONS=-Duser.timezone=Asia/Seoul -e SPRING_JACKSON_TIME_ZONE=Asia/Seoul -e SPRING_JPA_PROPERTIES_HIBERNATE_JDBC_TIME_ZONE=Asia/Seoul -e SPRING_PROFILES_ACTIVE=prod -e RDS_HOST=" + $rds_host + " -e RDS_PORT=" + $rds_port + " -e DB_NAME=" + $db_name + " -e DB_USERNAME=" + $db_username + " -e AWS_REGION=" + $aws_region + " -e INTERNAL_AUTH_SECRET=" + $internal_auth_secret + " -e BASE_URL=" + $base_url + " -e JWT_SECRET=" + $jwt_secret + " -e APPLE_CLIENT_ID=" + $apple_client_id + " -e APPLE_TEAM_ID=" + $apple_team_id + " -e APPLE_KEY_ID=" + $apple_key_id + " -e KAKAO_CLIENT_ID=" + $kakao_client_id + " -e KAKAO_CLIENT_SECRET=" + $kakao_client_secret + " -e GOOGLE_CLIENT_ID=" + $google_client_id + " -e GOOGLE_CLIENT_SECRET=" + $google_client_secret + " -e APP_REDIRECT_URL=" + $app_redirect_url + " -e APPLE_PRIVATE_KEY=\"$APPLE_PRIVATE_KEY\" " + $image),
-                ("docker image ls " + $docker_user + "/lawding -q | tail -n +2 | xargs -r docker rmi -f || true"),
-                "docker image prune -f || true"
-              ]
-            }')
+          : "${OCI_SSH_KEY:?OCI_SSH_KEY secret이 필요합니다 (배포용 개인키 전문)}"
+          : "${DB_PASSWORD:?DB_PASSWORD secret이 필요합니다 (2호기 /opt/lawding-db/.env 의 POSTGRES_PASSWORD)}"
+          for name in INTERNAL_AUTH_SECRET BASE_URL JWT_SECRET \
+                      APPLE_CLIENT_ID APPLE_TEAM_ID APPLE_KEY_ID \
+                      KAKAO_CLIENT_ID KAKAO_CLIENT_SECRET \
+                      GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET APP_REDIRECT_URL; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error:: GitHub Secret '$name' 값이 비어 있습니다."
+              exit 1
+            fi
+          done
 
-          COMMAND_ID=$(aws ssm send-command \
-            --cli-binary-format raw-in-base64-out \
-            --targets "Key=instanceIds,Values=$INSTANCE_ID" \
-            --document-name "AWS-RunShellScript" \
-            --comment "Deploy LawDingBE-prod" \
-            --parameters "$COMMANDS" \
-            --query "Command.CommandId" \
-            --output text)
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$OCI_SSH_KEY" > ~/.ssh/oci && chmod 600 ~/.ssh/oci
+          ssh-keyscan -H "$OCI_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          SSH=(-i "$HOME/.ssh/oci" -o StrictHostKeyChecking=yes -o ConnectTimeout=20)
+          REMOTE="$OCI_USER@$OCI_HOST"
 
-          echo "CommandId: $COMMAND_ID"
+          # APPLE_PRIVATE_KEY: PEM 개행은 .env 한 줄 값으로 넣을 수 없으므로 한 줄로 정규화
+          # (BE의 AppleClientSecretGenerator 가 \s+ 를 제거하므로 한 줄도 정상 동작합니다)
+          # Secret 이 비어 있으면 1호기의 키 파일을 사용합니다.
+          if [ -n "${APPLE_PRIVATE_KEY:-}" ]; then
+            APPLE_KEY_ONELINE="$(printf '%s' "$APPLE_PRIVATE_KEY" | tr -d '\r\n')"
+          else
+            APPLE_KEY_ONELINE="$(ssh "${SSH[@]}" "$REMOTE" 'cat /opt/lawding-be/apple-private-key.p8 2>/dev/null || true' | tr -d '\r\n')"
+            if [ -z "$APPLE_KEY_ONELINE" ]; then
+              echo "::error:: APPLE_PRIVATE_KEY secret도 없고 1호기의 /opt/lawding-be/apple-private-key.p8 파일도 없습니다."
+              exit 1
+            fi
+            echo "APPLE_PRIVATE_KEY secret 이 없어 1호기 /opt/lawding-be/apple-private-key.p8 를 사용합니다."
+          fi
 
-          aws ssm wait command-executed \
-            --command-id "$COMMAND_ID" \
-            --instance-id "$INSTANCE_ID"
+          # 서버 환경변수 파일 작성 (비밀값은 여기로만 내려갑니다)
+          {
+            echo "TZ=Asia/Seoul"
+            echo "SPRING_PROFILES_ACTIVE=prod"
+            echo "JAVA_TOOL_OPTIONS=-Duser.timezone=Asia/Seoul -Xms256m -Xmx512m -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=64m -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError"
+            echo "SPRING_JACKSON_TIME_ZONE=Asia/Seoul"
+            echo "SPRING_JPA_PROPERTIES_HIBERNATE_JDBC_TIME_ZONE=Asia/Seoul"
+            echo "AWS_REGION=ap-northeast-2"
+            echo "DB_HOST=${DB_HOST}"
+            echo "DB_PORT=${DB_PORT}"
+            echo "DB_NAME=${DB_NAME}"
+            echo "DB_USERNAME=${DB_USERNAME}"
+            echo "DB_PASSWORD=${DB_PASSWORD}"
+            echo "DB_IAM_AUTH=false"
+            echo "BASE_URL=${BASE_URL}"
+            echo "APP_REDIRECT_URL=${APP_REDIRECT_URL}"
+            echo "JWT_SECRET=${JWT_SECRET}"
+            echo "INTERNAL_AUTH_SECRET=${INTERNAL_AUTH_SECRET}"
+            echo "APPLE_CLIENT_ID=${APPLE_CLIENT_ID}"
+            echo "APPLE_TEAM_ID=${APPLE_TEAM_ID}"
+            echo "APPLE_KEY_ID=${APPLE_KEY_ID}"
+            echo "APPLE_PRIVATE_KEY=${APPLE_KEY_ONELINE}"
+            echo "KAKAO_CLIENT_ID=${KAKAO_CLIENT_ID}"
+            echo "KAKAO_CLIENT_SECRET=${KAKAO_CLIENT_SECRET}"
+            echo "GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}"
+            echo "GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}"
+          } | ssh "${SSH[@]}" "$REMOTE" \
+              'umask 077; mkdir -p /opt/lawding-be; cat > /opt/lawding-be/.env.tmp && mv /opt/lawding-be/.env.tmp /opt/lawding-be/.env && chmod 600 /opt/lawding-be/.env'
 
-          STATUS=$(aws ssm get-command-invocation \
-            --command-id "$COMMAND_ID" \
-            --instance-id "$INSTANCE_ID" \
-            --query "Status" \
-            --output text)
+          # 컨테이너 교체 + 헬스체크
+          ssh "${SSH[@]}" "$REMOTE" "IMAGE='$DEPLOY_IMAGE' bash -s" <<'REMOTE_SCRIPT'
+          set -euo pipefail
+          docker pull "$IMAGE"
+          docker stop lawdingbe >/dev/null 2>&1 || true
+          docker rm lawdingbe >/dev/null 2>&1 || true
+          docker run -d --name lawdingbe \
+            -p 127.0.0.1:8080:8080 \
+            --restart=always \
+            --memory 780m --memory-swap 1560m \
+            --env-file /opt/lawding-be/.env \
+            "$IMAGE"
 
-          echo "Deploy status: $STATUS"
-          [ "$STATUS" = "Success" ] || exit 1
+          ok=0
+          for i in $(seq 1 40); do
+            if curl -fsS -m 3 http://127.0.0.1:8080/health >/dev/null 2>&1; then ok=1; break; fi
+            sleep 3
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error:: BE 헬스체크 실패 (/health). 최근 컨테이너 로그:"
+            docker logs --tail 200 lawdingbe || true
+            exit 1
+          fi
+          echo "BE 헬스체크 OK: $(curl -fsS -m 3 http://127.0.0.1:8080/health)"
+
+          # 이전 배포 이미지 정리 (현재 태그와 latest 는 유지)
+          current_tag="${IMAGE##*:}"
+          docker images --format '{{.Repository}}:{{.Tag}}' \
+            | grep -E '/lawding:' \
+            | grep -vE ":(latest|${current_tag})$" \
+            | xargs -r -n1 docker rmi -f || true
+          docker image prune -f >/dev/null 2>&1 || true
+          REMOTE_SCRIPT
+
+          ssh "${SSH[@]}" "$REMOTE" \
+            'docker ps --filter name=lawdingbe --format "{{.Names}} {{.Status}} {{.Ports}}"'
