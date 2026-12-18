@@ -59,7 +59,6 @@ jobs:
           DB_NAME: ${{ secrets.DB_NAME || 'lawding' }}
           DB_USERNAME: ${{ secrets.DB_USERNAME || 'lawding' }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          INTERNAL_AUTH_SECRET: ${{ secrets.INTERNAL_AUTH_SECRET }}
           BASE_URL: ${{ secrets.BASE_URL }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           APPLE_CLIENT_ID: ${{ secrets.APPLE_CLIENT_ID }}
@@ -76,7 +75,7 @@ jobs:
 
           : "${OCI_SSH_KEY:?OCI_SSH_KEY secret이 필요합니다 (배포용 개인키 전문)}"
           : "${DB_PASSWORD:?DB_PASSWORD secret이 필요합니다 (2호기 /opt/lawding-db/.env 의 POSTGRES_PASSWORD)}"
-          for name in DOCKER_USERNAME DOCKER_PASSWORD INTERNAL_AUTH_SECRET BASE_URL JWT_SECRET \
+          for name in DOCKER_USERNAME DOCKER_PASSWORD BASE_URL JWT_SECRET \
                       APPLE_CLIENT_ID APPLE_TEAM_ID APPLE_KEY_ID \
                       KAKAO_CLIENT_ID KAKAO_CLIENT_SECRET \
                       GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET APP_REDIRECT_URL; do
@@ -123,7 +122,6 @@ jobs:
             echo "BASE_URL=${BASE_URL}"
             echo "APP_REDIRECT_URL=${APP_REDIRECT_URL}"
             echo "JWT_SECRET=${JWT_SECRET}"
-            echo "INTERNAL_AUTH_SECRET=${INTERNAL_AUTH_SECRET}"
             echo "APPLE_CLIENT_ID=${APPLE_CLIENT_ID}"
             echo "APPLE_TEAM_ID=${APPLE_TEAM_ID}"
             echo "APPLE_KEY_ID=${APPLE_KEY_ID}"
