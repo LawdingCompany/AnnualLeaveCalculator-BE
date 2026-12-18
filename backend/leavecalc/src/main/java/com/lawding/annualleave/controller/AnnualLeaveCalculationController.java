@@ -10,6 +10,8 @@ import com.lawding.annualleave.service.AnnualLeaveCalculationService;
 import com.lawding.calculationlog.dto.CalculationLogRecord;
 import com.lawding.calculationlog.entity.CalculationLog;
 import com.lawding.calculationlog.service.CalculationLogService;
+import com.lawding.global.alert.CalculationErrorAlerter;
+import com.lawding.global.alert.CalculationErrorClassifier;
 import com.lawding.global.filter.ApiRequestLoggingFilter;
 import com.lawding.stats.service.DailyStatsService;
 import java.math.BigDecimal;
@@ -63,6 +65,7 @@ public class AnnualLeaveCalculationController {
     private final AnnualLeaveCalculationService annualLeaveCalculationService;
     private final CalculationLogService calculationLogService;
     private final DailyStatsService dailyStatsService;
+    private final CalculationErrorAlerter calculationErrorAlerter;
 
     @PostMapping(value = "/calculate", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> calculate(
@@ -113,6 +116,15 @@ public class AnnualLeaveCalculationController {
             calculationLogService.record(CalculationLog.failure(
                 toRecord(request, calculationId, platform, null, body, null, elapsedMs),
                 e.getMessage()));
+
+            // 단순 입력 오류를 제외한 계산 시스템 오류만 Discord 알림 (비동기 전송 — 응답에는 영향 없음)
+            if (CalculationErrorClassifier.isSystemError(e, request)) {
+                try {
+                    calculationErrorAlerter.alert(e, request, calculationId, platform, elapsedMs);
+                } catch (Exception alertError) {
+                    log.warn("[discord-alert] 알림 호출 실패: {}", alertError.getClass().getSimpleName());
+                }
+            }
 
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }

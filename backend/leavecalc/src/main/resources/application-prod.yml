@@ -98,3 +98,8 @@ app:
 
   oauth:
     redirect-url: ${APP_REDIRECT_URL}
+
+  alert:
+    discord:
+      # 비어 있으면 알림을 보내지 않습니다. (계산 응답·앱 부팅에는 영향 없음)
+      webhook-url: ${DISCORD_WEBHOOK_URL:}

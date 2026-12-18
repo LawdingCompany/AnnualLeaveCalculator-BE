@@ -10,6 +10,7 @@ import com.lawding.annualleave.strategy.factory.CalculationStrategyFactory;
 import com.lawding.calculationlog.entity.CalculationLog;
 import com.lawding.calculationlog.entity.CalculationLogStatus;
 import com.lawding.calculationlog.service.CalculationLogService;
+import com.lawding.global.alert.CalculationErrorAlerter;
 import com.lawding.stats.service.DailyStatsService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -28,7 +29,8 @@ class AnnualLeaveCalculationLogTest {
         new AnnualLeaveCalculationService(
             new CalculationStrategyFactory(HolidayCalendarStub.of2024())),
         calculationLogService,
-        dailyStatsService);
+        dailyStatsService,
+        mock(CalculationErrorAlerter.class));
 
     @Test
     @DisplayName("성공 요청은 SUCCESS 로 기록된다")

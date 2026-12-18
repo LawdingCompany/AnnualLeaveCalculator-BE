@@ -30,4 +30,23 @@ public class AsyncConfig {
         executor.initialize();
         return executor;
     }
+
+    /**
+     * 계산 시스템 오류 Discord 알림 전용 실행기.
+     * <p>
+     * 알림 전송이 계산 요청 응답을 지연시키지 않도록 별도 스레드에서 보냅니다.
+     * 큐가 가득 차면 호출 스레드로 넘기지 않고 거절(AbortPolicy)해, 거절 예외는
+     * DiscordAlertNotifier 가 잡아 warn 로그만 남깁니다.
+     */
+    @Bean(name = "discordAlertExecutor")
+    public Executor discordAlertExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(1);
+        executor.setMaxPoolSize(2);
+        executor.setQueueCapacity(100);
+        executor.setKeepAliveSeconds(30);
+        executor.setThreadNamePrefix("discord-alert-");
+        executor.initialize();
+        return executor;
+    }
 }

@@ -74,6 +74,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           APP_REDIRECT_URL: ${{ secrets.APP_REDIRECT_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           set -euo pipefail
 
@@ -133,6 +134,7 @@ jobs:
             echo "KAKAO_CLIENT_SECRET=${KAKAO_CLIENT_SECRET}"
             echo "GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}"
             echo "GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}"
+            echo "DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}"
           } | ssh "${SSH[@]}" "$REMOTE" \
               'umask 077; mkdir -p /opt/lawding-be; cat > /opt/lawding-be/.env.tmp && mv /opt/lawding-be/.env.tmp /opt/lawding-be/.env && chmod 600 /opt/lawding-be/.env'
 
