@@ -1,22 +1,23 @@
 package com.lawding.feedback.controller;
 
-import com.lawding.feedback.dto.FeedbackDto;
 import com.lawding.feedback.dto.request.FeedbackRequest;
 import com.lawding.feedback.service.FeedbackService;
 import com.lawding.global.common.enums.Platform;
 import com.lawding.global.common.dto.response.ApiResponse;
 import jakarta.validation.Valid;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * 피드백 작성 (일반 사용자용).
+ * 목록 조회는 관리자용 {@code GET /admin/feedbacks} (FeedbackAdminController) 로 분리되어 있습니다.
+ */
 @Slf4j
 @RestController
 @RequiredArgsConstructor
@@ -24,12 +25,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class FeedbackController {
 
     private final FeedbackService feedbackService;
-
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<FeedbackDto>>> getAllFeedback(){
-        List<FeedbackDto> feedbackList = feedbackService.getAllFeedback();
-        return ResponseEntity.ok(ApiResponse.ok(feedbackList));
-    }
 
     @PostMapping
     public ResponseEntity<ApiResponse<Void>> createFeedback(

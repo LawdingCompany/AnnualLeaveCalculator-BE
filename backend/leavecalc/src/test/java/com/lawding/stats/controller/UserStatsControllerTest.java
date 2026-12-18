@@ -79,6 +79,15 @@ class UserStatsControllerTest {
     }
 
     @Test
+    @DisplayName("관리자 경로 /admin/stats 도 같은 응답을 내려준다")
+    void adminPathAlsoWorks() throws Exception {
+        mockMvc.perform(get("/admin/stats").header("X-Platform", "web")
+                .param("statType", "ALL"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.length()").value(3));
+    }
+
+    @Test
     @DisplayName("허용되지 않은 statType 은 400 / 1000")
     void invalidStatType() throws Exception {
         mockMvc.perform(get("/stats").header("X-Platform", "web").param("statType", "DAU"))
