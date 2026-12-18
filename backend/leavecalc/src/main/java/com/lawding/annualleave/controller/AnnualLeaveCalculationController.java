@@ -11,6 +11,7 @@ import com.lawding.calculationlog.dto.CalculationLogRecord;
 import com.lawding.calculationlog.entity.CalculationLog;
 import com.lawding.calculationlog.service.CalculationLogService;
 import com.lawding.global.filter.ApiRequestLoggingFilter;
+import com.lawding.stats.service.DailyStatsService;
 import java.math.BigDecimal;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -61,6 +62,7 @@ public class AnnualLeaveCalculationController {
 
     private final AnnualLeaveCalculationService annualLeaveCalculationService;
     private final CalculationLogService calculationLogService;
+    private final DailyStatsService dailyStatsService;
 
     @PostMapping(value = "/calculate", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> calculate(
@@ -71,6 +73,9 @@ public class AnnualLeaveCalculationController {
         String calculationId = calculationId();
         long startTime = System.currentTimeMillis();
         AnnualLeaveRequest request = null;
+
+        // CALCULATE 통계 +1 (X-Platform 기준). 실패는 DailyStatsService 가 삼켜 응답에 영향을 주지 않음.
+        dailyStatsService.recordCalculate(platform);
 
         try {
             request = MAPPER.readValue(body, AnnualLeaveRequest.class);

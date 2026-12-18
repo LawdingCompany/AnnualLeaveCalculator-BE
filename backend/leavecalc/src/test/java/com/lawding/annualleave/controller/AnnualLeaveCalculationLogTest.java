@@ -10,6 +10,7 @@ import com.lawding.annualleave.strategy.factory.CalculationStrategyFactory;
 import com.lawding.calculationlog.entity.CalculationLog;
 import com.lawding.calculationlog.entity.CalculationLogStatus;
 import com.lawding.calculationlog.service.CalculationLogService;
+import com.lawding.stats.service.DailyStatsService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -21,11 +22,13 @@ import org.springframework.http.ResponseEntity;
 class AnnualLeaveCalculationLogTest {
 
     private final CalculationLogService calculationLogService = mock(CalculationLogService.class);
+    private final DailyStatsService dailyStatsService = mock(DailyStatsService.class);
 
     private final AnnualLeaveCalculationController controller = new AnnualLeaveCalculationController(
         new AnnualLeaveCalculationService(
             new CalculationStrategyFactory(HolidayCalendarStub.of2024())),
-        calculationLogService);
+        calculationLogService,
+        dailyStatsService);
 
     @Test
     @DisplayName("성공 요청은 SUCCESS 로 기록된다")
@@ -51,6 +54,17 @@ class AnnualLeaveCalculationLogTest {
         assertThat(saved.getResponseJson()).contains("calculationDetail");
         assertThat(saved.getErrorMessage()).isNull();
         assertThat(saved.getElapsedMs()).isGreaterThanOrEqualTo(0L);
+    }
+
+    @Test
+    @DisplayName("성공/실패와 무관하게 calculate 요청은 CALCULATE 통계에 전달된다")
+    void recordsCalculateStat() {
+        controller.calculate("web", null,
+            "{\"calculationType\":1,\"hireDate\":\"2024-01-01\",\"referenceDate\":\"2025-01-01\"}");
+        controller.calculate("ios", null, "not-json");
+
+        verify(dailyStatsService).recordCalculate("web");
+        verify(dailyStatsService).recordCalculate("ios");
     }
 
     @Test

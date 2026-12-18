@@ -17,6 +17,7 @@ import org.springframework.web.ErrorResponseException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -167,15 +168,32 @@ public class GlobalExceptionHandler {
         ));
     }
 
+    // ---- 필수 쿼리 파라미터 누락 → INVALID_INPUT (500 이 아닌 400) ----
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ApiResponse<Void>> handleMissingParameter(
+        MissingServletRequestParameterException ex, HttpServletRequest req) {
+
+        log.warn("[REQUEST_FAILURE] uri={}, exception={}, parameter={}, traceId={}",
+            path(req), ex.getClass().getSimpleName(), ex.getParameterName(), traceId());
+
+        return ResponseEntity.badRequest().body(ApiResponse.error(
+            ErrorCode.INVALID_INPUT.getCode(),
+            "필수 요청 파라미터가 누락되었습니다: " + ex.getParameterName(),
+            path(req), traceId()
+        ));
+    }
+
     // ---- 헤더 값 타입/바인딩 오류 → INVALID_PLATFORM_HEADER / INVALID_INPUT ----
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(
         MethodArgumentTypeMismatchException ex, HttpServletRequest req) {
 
-        if (ex.getRequiredType() == Platform.class || "X-Platform".equalsIgnoreCase(ex.getName())) {
-            String allowed = Arrays.stream(Platform.values())
-                .map(Platform::getValue)
-                .collect(Collectors.joining(", "));
+        String allowed = Arrays.stream(Platform.values())
+            .map(Platform::getValue)
+            .collect(Collectors.joining(", "));
+
+        // X-Platform 헤더 바인딩 오류만 INVALID_PLATFORM_HEADER(1004)
+        if ("X-Platform".equalsIgnoreCase(ex.getName())) {
             Object bad = ex.getValue();
             String msg = ErrorCode.INVALID_PLATFORM_HEADER.getMessage()
                          + " (전달값: " + bad + ", 허용값: " + allowed + ")";
@@ -185,6 +203,21 @@ public class GlobalExceptionHandler {
 
             return ResponseEntity.badRequest().body(ApiResponse.error(
                 ErrorCode.INVALID_PLATFORM_HEADER.getCode(),
+                msg, path(req), traceId()
+            ));
+        }
+
+        // platform 쿼리 파라미터 등 Platform 타입 바인딩 오류 → INVALID_INPUT(1000)
+        if (ex.getRequiredType() == Platform.class) {
+            Object bad = ex.getValue();
+            String msg = "platform 값이 유효하지 않습니다: " + bad
+                         + " (허용값: " + allowed + ")";
+
+            log.warn("[REQUEST_FAILURE] uri={}, exception={}, param={}, badValue={}, traceId={}",
+                path(req), ex.getClass().getSimpleName(), ex.getName(), bad, traceId());
+
+            return ResponseEntity.badRequest().body(ApiResponse.error(
+                ErrorCode.INVALID_INPUT.getCode(),
                 msg, path(req), traceId()
             ));
         }

@@ -18,16 +18,21 @@ public enum Platform {
     }
 
     public static boolean supports(String value) {
+        return from(value) != null;
+    }
+
+    /** 대소문자 구분 없이 값(web/ios/android)을 Platform 으로 변환합니다. 허용값이 아니면 null. */
+    public static Platform from(String value) {
         if (value == null || value.isBlank()) {
-            return false;
+            return null;
         }
 
         String normalized = value.trim();
         for (Platform platform : values()) {
             if (platform.value.equalsIgnoreCase(normalized)) {
-                return true;
+                return platform;
             }
         }
-        return false;
+        return null;
     }
 }

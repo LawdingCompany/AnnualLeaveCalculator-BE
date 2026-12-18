@@ -8,6 +8,8 @@ import com.lawding.global.exception.ErrorCode;
 import com.lawding.global.security.RestAccessDeniedHandler;
 import com.lawding.global.security.RestAuthenticationEntryPoint;
 import com.lawding.global.security.SecurityErrorResponseWriter;
+import com.lawding.stats.filter.DailyActiveUserFilter;
+import com.lawding.stats.service.DailyStatsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
@@ -32,6 +34,7 @@ public class SecurityConfig {
     private final RestAuthenticationEntryPoint restAuthenticationEntryPoint;
     private final RestAccessDeniedHandler restAccessDeniedHandler;
     private final SecurityErrorResponseWriter securityErrorResponseWriter;
+    private final DailyStatsService dailyStatsService;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -69,7 +72,9 @@ public class SecurityConfig {
                 })
             )
             // ✨ 캘린더 접근 시 시큐리티 기본 필터보다 우리가 만든 JWT 문지기를 먼저 거치게 설정!
-            .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+            // 캘린더 DAU 집계: JWT 인증이 끝난 뒤에 실행 (인증된 userId 가 있을 때만 카운트)
+            .addFilterAfter(new DailyActiveUserFilter(dailyStatsService), JwtAuthenticationFilter.class);
 
         return http.build();
     }

@@ -4,6 +4,7 @@ import com.lawding.appversion.dto.response.AppVersionResponse;
 import com.lawding.appversion.service.AppVersionService;
 import com.lawding.global.common.enums.Platform;
 import com.lawding.global.common.dto.response.ApiResponse;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +28,7 @@ public class AppVersionController {
     public ResponseEntity<ApiResponse<AppVersionResponse>> checkAppVersion(
         @RequestParam Platform platform,
         @RequestParam("client-version")
+        @NotBlank(message = "client-version은 필수입니다")
         @Pattern(
             regexp = "^\\d+\\.\\d+\\.\\d+$",
             message = "client-version은 X.X.X 형식이어야 합니다"

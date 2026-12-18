@@ -1,9 +1,10 @@
 package com.lawding.stats.service;
 
-import com.lawding.stats.dto.DailyUserDto;
+import com.lawding.stats.dto.DailyStatsDto;
 import java.util.List;
 
 public interface UserStatsService {
 
-    List<DailyUserDto> getAllDailyUser();
+    /** statType: CALCULATE(기본) / CALENDAR_DAU / ALL */
+    List<DailyStatsDto> getDailyStats(String statType);
 }
